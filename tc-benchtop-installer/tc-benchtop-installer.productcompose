@@ -1,0 +1,33 @@
+# The offline installation medium of Technicomp Benchtop Linux: Agama's
+# installer image (agama-installer, flavor TCBL) with the packages below in
+# its /install directory, built as openSUSE builds its Tumbleweed offline
+# installer. Agama installs from that directory.
+product_compose_schema: 0.2
+
+# openSUSE's product, which openSUSE-release provides
+vendor: openSUSE
+name: openSUSE
+version_from_package: openSUSE-release
+product-type: base
+summary: Technicomp Benchtop Linux
+product_directory_name: TCBL-installer
+architectures: [ x86_64 ]
+
+iso:
+  publisher: Technicomp
+  # the installer image boots from the medium with this label
+  volume_id: Install-TCBL-x86_64
+  base: agama-installer-TCBL
+  tree: drop
+
+# missing dependencies are reported in the build log
+installcheck:
+- ignore_errors
+
+source: drop
+debug: drop
+
+# update.sh writes the list
+packagesets:
+- name: main
+  packages:

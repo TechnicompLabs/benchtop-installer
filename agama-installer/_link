@@ -1,0 +1,5 @@
+<link project="openSUSE:Factory" package="agama-installer">
+  <patches>
+    <apply name="tcbl-profile.diff"/>
+  </patches>
+</link>

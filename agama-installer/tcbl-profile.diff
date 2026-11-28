@@ -1,0 +1,72 @@
+--- agama-installer.kiwi.orig
++++ agama-installer.kiwi
+@@ -14,6 +14,7 @@
+         <!-- which is limited to max. 32 characters -->
+         <profile name="Leap_16.2" description="openSUSE Leap image" import="true" />
+         <profile name="openSUSE" description="openSUSE multiproduct image" import="true" />
++        <profile name="TCBL" description="Technicomp Benchtop Linux image" import="true" />
+         <!-- TODO: add SPx in the future -->
+         <profile name="SUSE_SLE_16.2" description="SLE-based image" import="true" />
+         <profile name="SUSE_SLE_NV_16.2" description="SLE-based image for NVIDIA" import="true" />
+@@ -31,7 +32,7 @@
+     ignored as the fix_bootconfig script automatically checks which theme is
+     present, but keep the option here otherwise a text mode boot menu is
+     displayed -->
+-    <preferences profiles="openSUSE,Leap_16.2">
++    <preferences profiles="openSUSE,Leap_16.2,TCBL">
+         <bootloader-theme>openSUSE</bootloader-theme>
+     </preferences>
+     <preferences profiles="SUSE_SLE_16.2,SUSE_SLE_NV_16.2">
+@@ -45,7 +46,7 @@
+     </preferences>
+     <!-- SLES for NVIDIA is aarch64 only, but to simplify the kiwi config share the definition
+     with the x86_64 products -->
+-    <preferences arch="aarch64,x86_64" profiles="openSUSE,SUSE_SLE_16.2,SUSE_SLE_NV_16.2,Leap_16.2">
++    <preferences arch="aarch64,x86_64" profiles="openSUSE,SUSE_SLE_16.2,SUSE_SLE_NV_16.2,Leap_16.2,TCBL">
+         <type image="iso" flags="dmsquash" firmware="uefi" mediacheck="true" publisher="SUSE LLC" editbootconfig="fix_bootconfig">
+             <bootloader name="grub2" timeout="10"/>
+         </type>
+@@ -153,7 +154,7 @@
+     </packages>
+ 
+     <!-- the kernel packages -->
+-    <packages type="image" profiles="openSUSE,SUSE_SLE_16.2,Leap_16.2">
++    <packages type="image" profiles="openSUSE,SUSE_SLE_16.2,Leap_16.2,TCBL">
+         <package name="kernel-default"/>
+     </packages>
+     <packages type="image" profiles="SUSE_SLE_NV_16.2">
+@@ -166,7 +167,7 @@
+     </packages>
+ 
+     <!-- packages for local installation (desktop, browser, etc.) -->
+-    <packages type="image" profiles="Leap_16.2,openSUSE,SUSE_SLE_16.2,SUSE_SLE_NV_16.2">
++    <packages type="image" profiles="Leap_16.2,openSUSE,SUSE_SLE_16.2,SUSE_SLE_NV_16.2,TCBL">
+         <package name="bluez-firmware" arch="aarch64,x86_64,ppc64le,s390x,riscv64"/>
+         <!-- for openQA to run their puppeteer tests, just injecting a *.js file -->
+         <package name="nodejs(engine)" arch="aarch64,x86_64,ppc64le,s390x,riscv64"/>
+@@ -191,6 +192,16 @@
+         <package name="staging-build-key"/>
+         <package name="plymouth-branding-openSUSE" arch="aarch64,x86_64,ppc64le,riscv64" />
+     </packages>
++    <packages type="image" profiles="TCBL">
++        <package name="agama-products-tcbl"/>
++        <!-- its rpm macro applies to the packages that Agama installs -->
++        <package name="tc-benchtop-settings-rpm"/>
++        <package name="grub2-branding-openSUSE" arch="aarch64,x86_64,riscv64"/>
++        <package name="MozillaFirefox-branding-openSUSE" arch="aarch64,x86_64,ppc64le,s390x,riscv64"/>
++        <package name="openSUSE-build-key"/>
++        <package name="patterns-openSUSE-base"/>
++        <package name="plymouth-branding-openSUSE" arch="aarch64,x86_64,ppc64le,riscv64" />
++    </packages>
+     <!-- additional packages for the Leap distributions -->
+     <packages type="image" profiles="Leap_16.2">
+         <package name="openSUSE-repos-Leap"/>
+@@ -225,7 +236,7 @@
+     <packages type="bootstrap" profiles="Leap_16.2">
+         <package name="Leap-release"/>
+     </packages>
+-    <packages type="bootstrap" profiles="openSUSE">
++    <packages type="bootstrap" profiles="openSUSE,TCBL">
+         <package name="openSUSE-release"/>
+         <package name="openSUSE-release-ftp"/>
+     </packages>

@@ -6,18 +6,7 @@ icon: TCBL.svg
 archs: x86_64
 
 software:
-  installation_repositories:
-    - url: https://download.opensuse.org/repositories/home:/technicomp:/benchtop/openSUSE_Tumbleweed/
-      archs: x86_64
-    - url: https://download.opensuse.org/tumbleweed/repo/oss/
-      archs: x86_64
-    - url: https://download.opensuse.org/tumbleweed/repo/non-oss/
-      archs: x86_64
-    - url: https://download.opensuse.org/update/tumbleweed/
-      archs: x86_64
-  installation_labels:
-    - label: TCBL-x86_64
-      archs: x86_64
+  # no installation_repositories: Agama installs from its medium only
   mandatory_patterns:
     - tc-benchtop_base
   optional_patterns: []

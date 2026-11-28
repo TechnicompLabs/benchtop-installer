@@ -1,5 +1,17 @@
 # benchtop-installer
 
+The installers of Technicomp Benchtop Linux: the Agama installation medium, which is to replace tik, and tik's configuration, which stays until an Agama installation has passed its tests.
+
+## Agama
+
+The medium is built as openSUSE builds its Tumbleweed offline installer, on OBS in home:technicomp:benchtop:installer: Agama's installer image with TCBL's packages in its `/install` directory. Agama installs from that directory, without a network.
+
+- `agama-products-tcbl/` - the TCBL product for Agama (`tcbl.yaml`) and its logo: the patterns, the disk layout (MicroOS's and Kalpa's read-only Btrfs root) and systemd-boot. It names no online repositories, so that Agama installs only what the medium has. Built in home:technicomp:benchtop through scmsync.
+- `agama-installer/` - the installer image: a link to openSUSE:Factory's `agama-installer` with one patch (`tcbl-profile.diff`), which adds a `TCBL` profile: openSUSE's, with `agama-products-tcbl` in place of `agama-products-opensuse`, and with `tc-benchtop-settings-rpm`, whose rpm macro then applies to every package that Agama installs. The package lives on OBS (a link cannot come through scmsync); the files here are its source. OBS wraps the image in the rpm `baseiso-agama-installer-TCBL` (baseiso-containment).
+- `tc-benchtop-installer/` - the medium: `tc-benchtop-installer.productcompose` for product-composer, which adds the packages to the image. product-composer takes a list of every package and resolves nothing itself, so `update.sh` writes the list, with zypper: all that the base, admin and languages patterns install, without recommended packages. A workflow (`.github/workflows/package-list.yml`) runs it once a day and commits a changed list. Built through scmsync.
+
+## tik
+
 `tik-config-benchtop`: the configuration and modules of [tik](https://github.com/sysrich/tik), the installer of the Technicomp Benchtop Linux self-installing USB image ([benchtop-image](https://github.com/TechnicompLabs/benchtop-image)). Built on OBS (home:technicomp:benchtop) from this repository through scmsync. It takes the place of `tik-config-generic`, as `tik-config-Aeon` does for Aeon, and the image installs it in place of the files its `config.sh` used to write. tik's own modules (`tik-module-encrypt`, `tik-module-setup-gnome-env`, `tik-module-welcome`, `tik-module-sicu`) are required unchanged.
 
 The files are a filesystem tree (`usr/`, `etc/`) that mirrors their install paths; the spec installs the tree verbatim.
