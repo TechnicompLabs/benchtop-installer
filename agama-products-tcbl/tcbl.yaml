@@ -41,11 +41,11 @@ storage:
           - path: boot/writable
           - path: var
             copy_on_write: false
-      # the whole disk; the minimum is provisional, until an installation's
-      # size has been measured
+      # the whole disk. TCBL supports disks from 128 GB, which is 119 GiB; the
+      # minimum leaves room for the EFI partition
       size:
         auto: false
-        min: 32 GiB
+        min: 112 GiB
       outline:
         required: true
         snapshots_configurable: false
