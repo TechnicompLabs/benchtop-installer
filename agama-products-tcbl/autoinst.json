@@ -1,0 +1,13 @@
+{
+  "software": {
+    "onlyRequired": true,
+    "extraRepositories": [
+      {
+        "alias": "repo-tcbl",
+        "name": "Technicomp Benchtop Linux",
+        "url": "https://download.opensuse.org/repositories/home:/technicomp:/benchtop/openSUSE_Tumbleweed/",
+        "priority": 90
+      }
+    ]
+  }
+}

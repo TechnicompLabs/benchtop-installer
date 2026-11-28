@@ -6,7 +6,12 @@ icon: TCBL.svg
 archs: x86_64
 
 software:
-  # no installation_repositories: Agama installs from its medium only
+  # TCBL's own repository is in autoinst.json, where it can have a priority
+  installation_repositories:
+    - url: https://download.opensuse.org/tumbleweed/repo/oss/
+      archs: x86_64
+    - url: https://download.opensuse.org/update/tumbleweed/
+      archs: x86_64
   mandatory_patterns:
     - tc-benchtop_base
     # Agama enables SELinux on the kernel command line for this pattern's name
@@ -41,11 +46,12 @@ storage:
           - path: boot/writable
           - path: var
             copy_on_write: false
-      # the whole disk. The minimum admits a 120 GB disk (111 GiB) with its EFI
-      # partition
+      # the whole disk. The minimum is what an installation needs, and is
+      # provisional until one has been measured; the smallest supported disk
+      # (120 GB) is a matter for the documentation
       size:
         auto: false
-        min: 96 GiB
+        min: 32 GiB
       outline:
         required: true
         snapshots_configurable: false

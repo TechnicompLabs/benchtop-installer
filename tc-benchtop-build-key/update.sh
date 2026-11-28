@@ -6,7 +6,7 @@
 # nothing otherwise.
 set -euo pipefail
 cd "$(dirname "$0")"
-file=gpg-pubkey-9f72b2da-68977be8.asc
+file=gpg-pubkey-9f72b2da.asc
 fingerprint=32D5F9BC48EF47BA5F0ACBD954A472D59F72B2DA
 url=https://download.opensuse.org/repositories/home:/technicomp:/benchtop/openSUSE_Tumbleweed/repodata/repomd.xml.key
 
@@ -18,4 +18,4 @@ if [ "$found" != "$fingerprint" ]; then
 fi
 [ "$new" = "$(cat "$file")" ] && exit 0
 printf '%s\n' "$new" > "$file"
-echo "- agama-products-tcbl: the OBS project's key, reissued"
+echo "- tc-benchtop-build-key: the OBS project's key, reissued"

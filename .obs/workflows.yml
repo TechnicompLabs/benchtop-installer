@@ -7,8 +7,8 @@ rebuild_on_push:
         project: home:technicomp:benchtop
         package: agama-products-tcbl
     - trigger_services:
-        project: home:technicomp:benchtop:installer
-        package: tc-benchtop-installer
+        project: home:technicomp:benchtop
+        package: tc-benchtop-build-key
   filters:
     event: push
     branches:
