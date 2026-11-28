@@ -1,14 +1,15 @@
 #!/bin/bash
 # SPDX-License-Identifier: MIT
 # Writes the package list of tc-benchtop-installer.productcompose: every
-# package that the TCBL patterns install, as zypper resolves them, without
+# package that the product's patterns install, as zypper resolves them, without
 # recommended packages, from the repositories that OBS builds the medium from.
 # Needs zypper and root; the workflow runs it in a Tumbleweed container.
 # Prints a commit message line when the list changes, nothing otherwise.
 set -euo pipefail
 cd "$(dirname "$0")"
 file=tc-benchtop-installer.productcompose
-patterns=(tc-benchtop_base tc-benchtop_admin tc-benchtop_languages)
+# the patterns of agama-products-tcbl/tcbl.yaml
+patterns=(tc-benchtop_base selinux tc-benchtop_admin tc-benchtop_languages)
 
 root=$(mktemp -d)
 trap 'rm -rf "$root"' EXIT
