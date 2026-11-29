@@ -46,7 +46,7 @@ storage:
             copy_on_write: false
       # the whole disk. The minimum is about twice what the full selection
       # installs (17 GiB, by Agama's own estimate); the smallest supported disk
-      # (120 GB) is a matter for the documentation
+      # (256 GB) is a matter for the documentation
       size:
         auto: false
         min: 32 GiB

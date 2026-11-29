@@ -13,7 +13,7 @@ The installer is Agama's own image with a TCBL product, built on OBS in home:tec
 - `tc-benchtop-build-key/` - the public key of the OBS project, which signs TCBL's packages and repository, in the directory where openSUSE-build-key keeps openSUSE's keys and Agama imports the keys it trusts. `update.sh` refreshes the copy when OBS reissues the key, and accepts only the same key; a workflow (`.github/workflows/build-key.yml`) runs it once a week. Built through scmsync.
 - `agama-installer/` - the installer image: a link to openSUSE:Factory's `agama-installer` with one patch (`tcbl-profile.diff`), which adds a `TCBL` profile: openSUSE's, with `agama-products-tcbl` in place of `agama-products-opensuse`, with `tc-benchtop-build-key`, and with `tc-benchtop-settings-rpm`, whose rpm macro then applies to every package that Agama installs.
 
-TCBL supports disks from 120 GB. The product file's minimum is only what an installation needs.
+TCBL supports disks from 256 GB. The product file's minimum is only what an installation needs.
 
 ## tik
 
