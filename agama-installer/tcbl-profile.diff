@@ -44,7 +44,7 @@
          <package name="bluez-firmware" arch="aarch64,x86_64,ppc64le,s390x,riscv64"/>
          <!-- for openQA to run their puppeteer tests, just injecting a *.js file -->
          <package name="nodejs(engine)" arch="aarch64,x86_64,ppc64le,s390x,riscv64"/>
-@@ -191,6 +192,17 @@
+@@ -191,6 +192,20 @@
          <package name="staging-build-key"/>
          <package name="plymouth-branding-openSUSE" arch="aarch64,x86_64,ppc64le,riscv64" />
      </packages>
@@ -53,7 +53,10 @@
 +        <package name="tc-benchtop-build-key"/>
 +        <!-- its rpm macro applies to the packages that Agama installs -->
 +        <package name="tc-benchtop-settings-rpm"/>
-+        <package name="grub2-branding-openSUSE" arch="aarch64,x86_64,riscv64"/>
++        <!-- the Technicomp boot menu theme, at the path of openSUSE's, and the
++        Technicomp logo on the boot splash -->
++        <package name="grub2-branding-tc-benchtop" arch="aarch64,x86_64,riscv64"/>
++        <package name="distribution-logos-tc-benchtop"/>
 +        <package name="MozillaFirefox-branding-openSUSE" arch="aarch64,x86_64,ppc64le,s390x,riscv64"/>
 +        <package name="openSUSE-build-key"/>
 +        <package name="patterns-openSUSE-base"/>
@@ -62,7 +65,7 @@
      <!-- additional packages for the Leap distributions -->
      <packages type="image" profiles="Leap_16.2">
          <package name="openSUSE-repos-Leap"/>
-@@ -225,7 +237,7 @@
+@@ -225,7 +240,7 @@
      <packages type="bootstrap" profiles="Leap_16.2">
          <package name="Leap-release"/>
      </packages>
