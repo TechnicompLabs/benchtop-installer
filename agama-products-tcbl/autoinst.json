@@ -12,5 +12,13 @@
         "priority": 90
       }
     ]
+  },
+  "scripts": {
+    "postPartitioning": [
+      {
+        "name": "tcbl-crypttab-discard.sh",
+        "content": "#!/bin/bash\n# Technicomp Benchtop Linux: discard (TRIM) through the disk encryption.\n# Agama writes /etc/crypttab without the discard option and has no setting\n# for it, so an encrypted SSD would never be trimmed. This runs after Agama\n# has written the file and before the initrd is built and the TPM enrolled,\n# so that both take the option up. Without encryption it does nothing.\nf=/mnt/etc/crypttab\n[ -f \"$f\" ] || exit 0\nawk '/^[[:space:]]*(#|$)/ { print; next }\n     NF == 2 { $3 = \"none\"; $4 = \"discard\" }\n     NF == 3 { $4 = \"discard\" }\n     $4 !~ /(^|,)discard(,|$)/ { $4 = $4 \",discard\" }\n     { print }' \"$f\" > \"$f.tcbl\" && cat \"$f.tcbl\" > \"$f\"\nrm -f \"$f.tcbl\"\n"
+      }
+    ]
   }
 }
