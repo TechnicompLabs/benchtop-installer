@@ -1,4 +1,7 @@
 {
+  "l10n": {
+    "timezone": "UTC"
+  },
   "software": {
     "onlyRequired": true,
     "extraRepositories": [
