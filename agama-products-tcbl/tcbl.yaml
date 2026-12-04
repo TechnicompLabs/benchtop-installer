@@ -25,6 +25,12 @@ software:
   base_product: openSUSE
 
 storage:
+  # Trial: Argon2id for the key slot of the disk's password, where openSUSE's
+  # cryptsetup defaults to PBKDF2. Agama reads this key from a product file;
+  # whether it reaches an installation made from the interface is not known.
+  # To remove if the next test installation still shows PBKDF2.
+  encryption:
+    pbkd_function: argon2id
   space_policy: delete
   volumes:
     - "/"
