@@ -10,9 +10,6 @@ software:
   installation_repositories:
     - url: https://download.opensuse.org/tumbleweed/repo/oss/
       archs: x86_64
-    # nmap, which the base pattern requires, is in non-oss
-    - url: https://download.opensuse.org/tumbleweed/repo/non-oss/
-      archs: x86_64
     - url: https://download.opensuse.org/update/tumbleweed/
       archs: x86_64
   mandatory_patterns:
