@@ -2,9 +2,6 @@ rebuild_on_push:
   steps:
     - trigger_services:
         project: home:technicomp:benchtop
-        package: tik-config-benchtop
-    - trigger_services:
-        project: home:technicomp:benchtop
         package: agama-products-tcbl
     - trigger_services:
         project: home:technicomp:benchtop
